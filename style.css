@@ -1,0 +1,195 @@
+:root {
+  --dark-blue: hsl(240, 38%, 20%);
+  --grayish-blue: hsl(240, 18%, 77%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: absolute;
+  z-index: -1;
+}
+
+.curve-shape {
+  bottom: 0;
+  left: 0;
+  
+}
+
+.bg-pattern {
+  top: 0;
+  right: 0;
+}
+
+.slider-wrapper {
+  max-width: 1110px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  position: relative;
+}
+
+.review-box {
+  position: relative;
+  padding-top: 60px;
+}
+
+.review-text {
+  font-size: 32px;
+  color: var(--dark-blue);
+  line-height: 1.3;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.quote-mark {
+  position: absolute;
+  top: 0;
+  left: 100px;
+  z-index: 1;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.author-fullname {
+  color: var(--dark-blue);
+  font-weight: 700;
+}
+
+.author-role {
+  color: var(--grayish-blue);
+}
+
+.photo-box {
+  position: relative;
+  background: url('./images/pattern-bg.svg') no-repeat center;
+  background-size: contain;
+  padding: 60px;
+}
+
+.review-img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 30px 50px -25px rgba(36, 36, 113, 0.25);
+}
+
+.switcher {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  background: white;
+  border-radius: 28px;
+  display: flex;
+  box-shadow: 0 15px 20px -10px rgba(36, 36, 113, 0.15);
+}
+
+.ctrl {
+  border: none;
+  background: white;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.ctrl:hover {
+  opacity: 0.75;
+}
+
+.ctrl-prev {
+  border-radius: 28px 0 0 28px;
+}
+
+.ctrl-next {
+  border-radius: 0 28px 28px 0;
+}
+
+.review-slide {
+  display: none;
+}
+
+.review-slide.show {
+  display: block;
+}
+
+.credits {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+}
+
+.credits a {
+  background: linear-gradient(to right, hsl(240, 38%, 20%), hsl(240, 18%, 77%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .slider-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+    gap: 50px;
+  }
+
+  .review-box {
+    order: 2;
+    text-align: center;
+    padding-top: 40px;
+  }
+
+  .review-text {
+    font-size: 24px;
+  }
+
+  .quote-mark {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+  }
+
+  .review-author {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .photo-box {
+    order: 1;
+    padding: 30px;
+  }
+
+  .switcher {
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .bg-pattern {
+    width: 100%;
+    height: auto;
+  }
+}
